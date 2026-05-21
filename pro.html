@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقسيط هواتف ذكية | Smart Phones Installment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E2C06A;
+  --gold-dark: #9A7A30;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #222222;
+  --gray: #888888;
+  --light: #EEEEEE;
+  --white: #FFFFFF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+  padding: 0 40px;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.nav-logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.nav-logo-text { line-height: 1.2; }
+.nav-logo-text strong { display: block; font-size: 16px; font-weight: 700; color: var(--gold); }
+.nav-logo-text span { font-size: 11px; color: var(--gray); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--gray); font-size: 14px; font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; right: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--gold);
+  color: var(--black);
+  border: none; padding: 10px 22px;
+  border-radius: 8px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Tajawal', sans-serif;
+  transition: background 0.3s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(var(--gold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 600px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 6px 16px; border-radius: 20px;
+  font-size: 12px; color: var(--gold);
+  margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease both;
+}
+.hero-tag::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--gold); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.hero h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  animation: fadeInUp 0.6s 0.1s ease both;
+}
+.hero h1 span { color: var(--gold); }
+.hero-en {
+  font-size: 14px; color: var(--gray);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.6s 0.2s ease both;
+}
+.hero p {
+  font-size: 16px; color: #AAA; line-height: 1.8;
+  margin-bottom: 36px;
+  animation: fadeInUp 0.6s 0.3s ease both;
+}
+.hero-badges {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 36px;
+  animation: fadeInUp 0.6s 0.4s ease both;
+}
+.badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--dark2);
+  border: 1px solid var(--dark3);
+  padding: 8px 16px; border-radius: 6px;
+  font-size: 13px; color: #CCC;
+}
+.badge i { color: var(--gold); font-size: 15px; }
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeInUp 0.6s 0.5s ease both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black); border: none;
+  padding: 14px 32px; border-radius: 10px;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; font-family: 'Tajawal', sans-serif;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+.btn-secondary {
+  background: transparent;
+  color: var(--gold); border: 1px solid rgba(201,168,76,0.5);
+  padding: 14px 32px; border-radius: 10px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; font-family: 'Tajawal', sans-serif;
+  transition: background 0.3s, border-color 0.3s;
+}
+.btn-secondary:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+.hero-visual {
+  position: absolute; left: 60px; top: 50%;
+  transform: translateY(-50%);
+  display: flex; gap: 20px; align-items: center;
+  animation: fadeIn 1s 0.3s ease both;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+.phone-mockup {
+  width: 110px; height: 220px;
+  background: linear-gradient(160deg, var(--dark2), var(--dark3));
+  border: 2px solid rgba(201,168,76,0.4);
+  border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16px 10px;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+.phone-mockup:nth-child(2) { animation-delay: 0.5s; transform: translateY(-15px); }
+.phone-mockup:nth-child(3) { animation-delay: 1s; }
+@keyframes float {
+  0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)}
+}
+.phone-mockup .notch {
+  width: 40px; height: 6px; background: var(--dark);
+  border-radius: 3px; margin-bottom: 12px;
+}
+.phone-mockup .screen {
+  width: 100%; flex: 1;
+  background: linear-gradient(160deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+  border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px;
+}
+.phone-mockup .brand { font-size: 11px; font-weight: 700; color: var(--gold); }
+.phone-mockup .model { font-size: 9px; color: var(--gray); }
+.phone-mockup .price { font-size: 10px; color: var(--gold-light); margin-top: 8px; }
+.phone-mockup .installment { font-size: 8px; color: var(--gray); }
+
+/* ===== STATS ===== */
+.stats-section {
+  padding: 60px 40px;
+  background: var(--dark);
+  border-top: 1px solid var(--dark3);
+  border-bottom: 1px solid var(--dark3);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2px;
+  max-width: 900px; margin: 0 auto;
+}
+.stat-item {
+  text-align: center; padding: 24px;
+  border-left: 1px solid var(--dark3);
+}
+.stat-item:last-child { border-left: none; }
+.stat-num {
+  font-size: 40px; font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.stat-label { font-size: 13px; color: var(--gray); margin-top: 6px; }
+
+/* ===== SECTION HEADER ===== */
+.section { padding: 80px 40px; }
+.section-header { text-align: center; margin-bottom: 50px; }
+.section-tag {
+  display: inline-block;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700; margin-bottom: 10px;
+}
+.section-title span { color: var(--gold); }
+.section-sub { font-size: 14px; color: var(--gray); }
+
+/* ===== PHONES GRID ===== */
+.phones-section { background: var(--black); }
+.phones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 1200px; margin: 0 auto;
+}
+.phone-card {
+  background: var(--dark);
+  border: 1px solid var(--dark3);
+  border-radius: 16px;
+  padding: 24px 20px;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.phone-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,168,76,0.5);
+  box-shadow: 0 12px 40px rgba(201,168,76,0.12);
+}
+.phone-card.featured { border-color: rgba(201,168,76,0.6); }
+.phone-card::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+}
+.card-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--gold); color: var(--black);
+  font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 4px;
+}
+.card-img {
+  width: 70px; height: 100px;
+  background: linear-gradient(160deg, var(--dark2), var(--dark3));
+  border: 1px solid var(--dark3);
+  border-radius: 12px; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+}
+.card-brand { font-size: 11px; color: var(--gold); text-align: center; margin-bottom: 4px; letter-spacing: 1px; }
+.card-name { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+.card-storage { font-size: 12px; color: var(--gray); text-align: center; margin-bottom: 16px; }
+.card-divider { border: none; border-top: 1px solid var(--dark3); margin-bottom: 16px; }
+.card-price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.card-price-label { font-size: 12px; color: var(--gray); }
+.card-price { font-size: 20px; font-weight: 800; color: var(--gold); }
+.card-price small { font-size: 12px; font-weight: 400; color: var(--gray); }
+.card-install-row { display: flex; justify-content: space-between; margin-bottom: 18px; }
+.card-install-label { font-size: 12px; color: var(--gray); }
+.card-install { font-size: 13px; color: var(--light); font-weight: 600; }
+.card-btn {
+  width: 100%; padding: 11px;
+  background: transparent; border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold); border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: 'Tajawal', sans-serif;
+  transition: background 0.3s, border-color 0.3s;
+}
+.card-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+/* ===== HOW IT WORKS ===== */
+.how-section { background: var(--dark); }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2px; max-width: 1000px; margin: 0 auto;
+}
+.step {
+  padding: 32px 28px; text-align: center;
+  position: relative;
+}
+.step::after {
+  content: '←';
+  position: absolute; top: 38px; left: -10px;
+  color: rgba(201,168,76,0.3); font-size: 20px;
+}
+.step:last-child::after { display: none; }
+.step-num {
+  width: 52px; height: 52px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 50%; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: var(--gold);
+}
+.step h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.step p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+/* ===== WHY US ===== */
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px; max-width: 1100px; margin: 0 auto;
+}
+.feature-card {
+  background: var(--dark);
+  border: 1px solid var(--dark3);
+  border-radius: 14px; padding: 28px 24px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.feature-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+.feature-icon {
+  width: 48px; height: 48px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 12px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.feature-card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+/* ===== FORM ===== */
+.form-section {
+  background: var(--dark);
+  border-top: 1px solid var(--dark3);
+  border-bottom: 1px solid var(--dark3);
+}
+.form-wrapper {
+  max-width: 700px; margin: 0 auto;
+  background: var(--black);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px; padding: 40px;
+}
+.form-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.form-title span { color: var(--gold); }
+.form-sub { font-size: 13px; color: var(--gray); margin-bottom: 30px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13px; color: #CCC; font-weight: 500; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--dark2);
+  border: 1px solid var(--dark3);
+  border-radius: 10px; padding: 12px 16px;
+  font-size: 14px; color: var(--white);
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl;
+  transition: border-color 0.3s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: rgba(201,168,76,0.6); }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--gray); }
+.form-group select option { background: var(--dark2); }
+.form-group textarea { resize: none; height: 80px; }
+.form-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black); border: none;
+  padding: 15px; border-radius: 10px;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: 'Tajawal', sans-serif;
+  margin-top: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+.form-note { text-align: center; margin-top: 14px; font-size: 12px; color: var(--gray); }
+.success-msg {
+  display: none;
+  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 10px; padding: 20px; text-align: center;
+  color: var(--gold); font-size: 15px; margin-top: 16px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(201,168,76,0.2);
+  padding: 50px 40px 30px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-brand strong { font-size: 18px; color: var(--gold); display: block; margin-bottom: 4px; }
+.footer-brand span { font-size: 12px; color: var(--gray); }
+.footer-brand p { font-size: 13px; color: #888; margin-top: 12px; line-height: 1.7; }
+.footer-col h4 { font-size: 14px; color: var(--gold); margin-bottom: 14px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 8px; }
+.footer-col ul li a { text-decoration: none; color: var(--gray); font-size: 13px; transition: color 0.3s; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--dark3);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { font-size: 12px; color: var(--gray); }
+.footer-bottom span { color: var(--gold); }
+.social-links { display: flex; gap: 12px; }
+.social-btn {
+  width: 36px; height: 36px;
+  background: var(--dark2); border: 1px solid var(--dark3);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer; text-decoration: none; color: var(--gray);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.social-btn:hover { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.4); color: var(--gold); }
+
+/* ===== WHATSAPP BUTTON ===== */
+.wa-float {
+  position: fixed; bottom: 28px; left: 28px; z-index: 999;
+  width: 56px; height: 56px;
+  background: #25D366; border-radius: 50%; border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: bounceIn 0.6s 1s ease both;
+  text-decoration: none; color: white;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+@keyframes bounceIn {
+  0%{opacity:0;transform:scale(0.5)} 70%{transform:scale(1.1)} 100%{opacity:1;transform:scale(1)}
+}
+.wa-tooltip {
+  position: absolute; left: 68px; white-space: nowrap;
+  background: var(--dark); color: var(--white);
+  font-size: 12px; padding: 6px 12px; border-radius: 6px;
+  font-family: 'Tajawal', sans-serif;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  border: 1px solid var(--dark3);
+}
+.wa-float:hover .wa-tooltip { opacity: 1; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 90px 20px 40px; }
+  .hero-visual { display: none; }
+  .stats-section { padding: 40px 20px; }
+  .stat-item { border-left: none; border-bottom: 1px solid var(--dark3); }
+  .section { padding: 60px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .footer-top { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .step::after { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">📱</div>
+    <div class="nav-logo-text">
+      <strong>تقسيط هواتف ذكية</strong>
+      <span>Smart Phones Installment</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#phones">الأجهزة</a></li>
+    <li><a href="#how">كيف يعمل</a></li>
+    <li><a href="#why">لماذا نحن</a></li>
+    <li><a href="#order">اطلب الآن</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+    اطلب بالتقسيط
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ متوفر الآن — Available Now</div>
+    <h1>امتلك <span>هاتفك الآن</span><br>ادفع بالتقسيط</h1>
+    <div class="hero-en">Own Your Phone Now, Pay in Installments</div>
+    <p>أحدث الهواتف الذكية من Apple، Samsung، وغيرها — بدون فوائد، بدون تعقيدات، بأسهل خطط دفع.</p>
+    <div class="hero-badges">
+      <div class="badge"><i>✓</i> بدون فوائد بنكية</div>
+      <div class="badge"><i>✓</i> ضمان سنة كاملة</div>
+      <div class="badge"><i>✓</i> توصيل سريع</div>
+      <div class="badge"><i>✓</i> أقساط مرنة</div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('phones').scrollIntoView({behavior:'smooth'})">
+        تصفح الأجهزة
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+        اطلب الآن
+      </button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="phone-mockup">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="brand">APPLE</div>
+        <div class="model">iPhone 15 Pro</div>
+        <div class="price">59,999 ج.م</div>
+        <div class="installment">4.5000/شهر × 12</div>
+      </div>
+    </div>
+    <div class="phone-mockup">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="brand">SAMSUNG</div>
+        <div class="model">S24 Ultra</div>
+        <div class="price">72,000.00 ج.م</div>
+        <div class="installment">6,000.00/شهر × 12</div>
+      </div>
+    </div>
+    <div class="phone-mockup">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="brand">XIAOMI</div>
+        <div class="model">14 Pro</div>
+        <div class="price">17,500 ج.م</div>
+        <div class="installment">1,833.33/شهر × 12</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">+500</div>
+      <div class="stat-label">عميل سعيد — Happy Clients</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">+50</div>
+      <div class="stat-label">جهاز متاح — Devices Available</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24</div>
+      <div class="stat-label">قسط شهري — Monthly Plans</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0%</div>
+      <div class="stat-label">فوائد بنكية — Zero Interest</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48h</div>
+      <div class="stat-label">وقت التوصيل — Delivery Time</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONES -->
+<section class="section phones-section" id="phones">
+  <div class="section-header">
+    <div class="section-tag">● الأجهزة المتاحة — Available Devices</div>
+    <h2 class="section-title">أحدث <span>الهواتف</span> بأفضل الأسعار</h2>
+    <p class="section-sub">Latest smartphones at the best installment plans</p>
+  </div>
+  <div class="phones-grid">
+    <div class="phone-card featured">
+      <span class="card-badge">الأكثر طلباً</span>
+      <img src="https://i.ebayimg.com/images/g/NnIAAeSwmuFowgM1/s-l1600.webp" alt="شعار الموقع" width="190" height="190" >
+      <div class="card-brand">APPLE</div>
+      <div class="card-name">iPhone 15 Pro</div>
+      <div class="card-storage">256GB — Titanium Black</div>
+      <hr class="card-divider">
+      <div class="card-price-row">
+        <span class="card-price-label">السعر الكامل</span>
+        <span class="card-price">59,999<small>ج.م</small></span>
+      </div>
+      <div class="card-install-row">
+        <span class="card-install-label">القسط الشهري</span>
+        <span class="card-install">4.5000 ج.م × 12 شهر</span>
+      </div>
+      <button class="card-btn" onclick="selectPhone('iPhone 15 Pro')">اطلب بالتقسيط</button>
+    </div>
+    <div class="phone-card">
+     <img src="https://i.ebayimg.com/images/g/BiQAAOSwXWRmBOzu/s-l1600.webp" alt="شعار الموقع" width="190" height="190" >
+      <div class="card-brand">SAMSUNG</div>
+      <div class="card-name">Galaxy S24 Ultra</div>
+      <div class="card-storage">256GB — Titanium Gray</div>
+      <hr class="card-divider">
+      <div class="card-price-row">
+        <span class="card-price-label">السعر الكامل</span>
+        <span class="card-price">72000.00 <small>ج.م</small></span>
+      </div>
+      <div class="card-install-row">
+        <span class="card-install-label">القسط الشهري</span>
+        <span class="card-install">6000.00 ج.م × 12 شهر</span>
+      </div>
+      <button class="card-btn" onclick="selectPhone('Samsung Galaxy S24 Ultra')">اطلب بالتقسيط</button>
+    </div>
+    <div class="phone-card">
+       <img src="https://m.media-amazon.com/images/I/61C4XrqTn1L._AC_SX679_.jpg" alt="شعار الموقع" width="190" height="190" >
+      <div class="card-brand">XIAOMI</div>
+      <div class="card-name">Xiaomi 14 Pro</div>
+      <div class="card-storage">512GB — Black</div>
+      <hr class="card-divider">
+      <div class="card-price-row">
+        <span class="card-price-label">السعر الكامل</span>
+        <span class="card-price">17,500 <small>ج.م</small></span>
+      </div>
+      <div class="card-install-row">
+        <span class="card-install-label">القسط الشهري</span>
+        <span class="card-install">1,458.33 ج.م × 12 شهر</span>
+      </div>
+      <button class="card-btn" onclick="selectPhone('Xiaomi 14 Pro')">اطلب بالتقسيط</button>
+    </div>
+    <div class="phone-card">
+     <img src="https://m.media-amazon.com/images/I/71ZkqkA3v1L._AC_SX522_.jpg" alt="شعار الموقع" width="190" height="190" >
+      <div class="card-brand">GOOGLE</div>
+      <div class="card-name">Pixel 9 Pro</div>
+      <div class="card-storage">256GB — Obsidian</div>
+      <hr class="card-divider">
+      <div class="card-price-row">
+        <span class="card-price-label">السعر الكامل</span>
+        <span class="card-price">71999.00 <small>ج.م</small></span>
+      </div>
+      <div class="card-install-row">
+        <span class="card-install-label">القسط الشهري</span>
+        <span class="card-install">5,999.92 ج.م × 12 شهر</span>
+      </div>
+      <button class="card-btn" onclick="selectPhone('Google Pixel 9 Pro')">اطلب بالتقسيط</button>
+    </div>
+    <div class="phone-card">
+      <img src="https://i.ebayimg.com/images/g/3lgAAeSwOyppsa4H/s-l1600.webp" alt="شعار الموقع" width="190" height="190" >
+      <div class="card-brand">APPLE</div>
+      <div class="card-name">iPhone 14</div>
+      <div class="card-storage">128GB — Midnight</div>
+      <hr class="card-divider">
+      <div class="card-price-row">
+        <span class="card-price-label">السعر الكامل</span>
+        <span class="card-price">43999.00 <small>ج.م</small></span>
+      </div>
+      <div class="card-install-row">
+        <span class="card-install-label">القسط الشهري</span>
+        <span class="card-install">3,667.42 ج.م × 12 شهر</span>
+      </div>
+      <button class="card-btn" onclick="selectPhone('iPhone 14')">اطلب بالتقسيط</button>
+    </div>
+    <div class="phone-card">
+      <img src="https://i.ebayimg.com/images/g/O8EAAeSwzp1p70R7/s-l1600.webp" alt="شعار الموقع" width="170" height="200" >
+      <div class="card-brand">SAMSUNG</div>
+      <div class="card-name">Galaxy A55</div>
+      <div class="card-storage">256GB — Navy</div>
+      <hr class="card-divider">
+      <div class="card-price-row">
+        <span class="card-price-label">السعر الكامل</span>
+        <span class="card-price">24500.00 <small>ج.م</small></span>
+      </div>
+      <div class="card-install-row">
+        <span class="card-install-label">القسط الشهري</span>
+        <span class="card-install">2,041.67 ج.م × 12 شهر</span>
+      </div>
+      <button class="card-btn" onclick="selectPhone('Samsung Galaxy A55')">اطلب بالتقسيط</button>
+    </div>
+    <div class="phone-card">
+      <img src="https://m.media-amazon.com/images/I/616+oTRo6-L._AC_SX679_.jpg" alt="شعار الموقع" width="190" height="190" >
+      <div class="card-brand">samsung</div>
+      <div class="card-name">Galaxy  A56 </div>
+      <div class="card-storage">256GB — Navy</div>
+      <hr class="card-divider">
+      <div class="card-price-row">
+        <span class="card-price-label">السعر الكامل</span>
+        <span class="card-price">21,936 <small>ج.م</small></span>
+      </div>
+      <div class="card-install-row">
+        <span class="card-install-label">القسط الشهري</span>
+        <span class="card-install">1,828.00 ج.م × 12 شهر</span>
+      </div>
+      <button class="card-btn" onclick="selectPhone('Samsung Galaxy A56')">اطلب بالتقسيط</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-header">
+    <div class="section-tag">● كيف يعمل — How It Works</div>
+    <h2 class="section-title">خطوات <span>بسيطة</span> للحصول على هاتفك</h2>
+    <p class="section-sub">Simple steps to get your phone today</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">١</div>
+      <h3>اختر الجهاز</h3>
+      <p>تصفح كتالوج الأجهزة واختر الهاتف المناسب لك</p>
+    </div>
+    <div class="step">
+      <div class="step-num">٢</div>
+      <h3>أرسل الطلب</h3>
+      <p>أكمل نموذج الطلب ببياناتك وخطة التقسيط المفضلة</p>
+    </div>
+    <div class="step">
+      <div class="step-num">٣</div>
+      <h3>تأكيد الطلب</h3>
+      <p>سيتواصل معك فريقنا خلال ساعات لتأكيد الطلب</p>
+    </div>
+    <div class="step">
+      <div class="step-num">٤</div>
+      <h3>استلم هاتفك</h3>
+      <p>يصلك الجهاز لباب بيتك خلال 48 ساعة مع الضمان</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="why">
+  <div class="section-header">
+    <div class="section-tag">● لماذا نحن — Why Us</div>
+    <h2 class="section-title">مزايا <span>تميزنا</span></h2>
+    <p class="section-sub">What makes us different</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>بدون فوائد بنكية</h3>
+      <p>ادفع بالسعر الأصلي للجهاز مقسّماً على شهور — لا فوائد ولا رسوم خفية</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>ضمان سنة كاملة</h3>
+      <p>جميع الأجهزة مضمونة سنة كاملة ضد عيوب الصناعة مع دعم فني مستمر</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <h3>توصيل سريع لبابك</h3>
+      <p>نوصل الجهاز لعنوانك خلال 48 ساعة من تأكيد الطلب في أي مكان</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h3>أقساط مرنة</h3>
+      <p>اختر خطة الدفع التي تناسبك — 6 أو 12 أو 18 أو 24 شهراً</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✅</div>
+      <h3>موثوقية وشفافية</h3>
+      <p>أكثر من 500 عميل راضٍ، ونعمل بشفافية تامة بدون شروط مخفية</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>دعم على مدار الساعة</h3>
+      <p>فريقنا متاح 24/7 للرد على استفساراتك عبر واتساب أو الهاتف</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="section form-section" id="order">
+  <div class="section-header">
+    <div class="section-tag">● اطلب الآن — Order Now</div>
+    <h2 class="section-title">نموذج <span>طلب التقسيط</span></h2>
+    <p class="section-sub">Installment Request Form — سيتواصل معك فريقنا في أقرب وقت</p>
+  </div>
+  <div class="form-wrapper">
+    <div class="form-title">أرسل <span>طلبك</span> الآن</div>
+    <div class="form-sub">Send Your Request Now — نرد خلال ساعات</div>
+    <div class="form-grid" id="orderForm">
+      <div class="form-group">
+        <label>الاسم الكامل — Full Name</label>
+        <input type="text" id="fname" placeholder="أدخل اسمك الكامل">
+      </div>
+      <div class="form-group">
+        <label>رقم الجوال — Phone Number</label>
+        <input type="tel" id="fphone" placeholder="05XXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>الجهاز المطلوب — Device</label>
+        <select id="fdevice">
+          <option value="">اختر الجهاز — Select Device</option>
+          <option>iPhone 15 Pro — 59,999 ج.م</option>
+          <option>Samsung Galaxy S24 Ultra — 72,000.00 ج.م</option>
+          <option>Xiaomi 14 Pro — 2,200 ج.م</option>
+          <option>Google Pixel 9 Pro — 71,999.00 ج.م</option>
+          <option>iPhone 14 — 43,999.00 ج.م</option>
+          <option>Samsung Galaxy A55 — 24,500.00 ج.م</option>
+          <option>Samsung Galaxy A56 — 21,936.00 ج.م</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>عدد الأقساط — Installments</label>
+        <select id="finstall">
+          <option>6 أشهر — 6 Months</option>
+          <option>12 شهر — 12 Months</option>
+          <option>18 شهر — 18 Months</option>
+          <option>24 شهر — 24 Months</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>المدينة والعنوان — City & Address</label>
+        <input type="text" id="faddress" placeholder="المدينة، الحي، الشارع">
+      </div>
+      <div class="form-group full">
+        <label>ملاحظات إضافية — Additional Notes</label>
+        <textarea id="fnotes" placeholder="أي تفاصيل إضافية تريد إضافتها..."></textarea>
+      </div>
+    </div>
+    <button class="form-submit" onclick="submitForm()">
+      إرسال الطلب — Send Request ✦
+    </button>
+    <div class="form-note">
+      🔒 بياناتك آمنة ومحمية — Your data is safe and protected
+    </div>
+    <div class="success-msg" id="successMsg">
+      ✅ تم إرسال طلبك بنجاح!<br>
+      سيتواصل معك فريقنا خلال ساعات قليلة.<br>
+      <small style="color:#888; margin-top:8px; display:block;">Your request has been sent successfully. We'll contact you soon.</small>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <strong>تقسيط هواتف ذكية</strong>
+      <span>Smart Phones Installment</span>
+      <p>نوفر أحدث الهواتف الذكية بأسهل خطط التقسيط وبدون فوائد بنكية.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#phones">الأجهزة المتاحة</a></li>
+        <li><a href="#how">كيف يعمل</a></li>
+        <li><a href="#why">لماذا نحن</a></li>
+        <li><a href="#order">اطلب الآن</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="#">واتساب: 05XXXXXXXX</a></li>
+        <li><a href="#">البريد الإلكتروني</a></li>
+        <li><a href="#">انستغرام</a></li>
+        <li><a href="#">تويتر / X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>جميع الحقوق محفوظة © 2025 — <span>تقسيط هواتف ذكية</span></p>
+    <div class="social-links">
+      <a class="social-btn" href="#">𝕏</a>
+      <a class="social-btn" href="#">📷</a>
+      <a class="social-btn" href="#">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa-float" href="https://wa.me/966500000000" target="_blank">
+  💬
+  <span class="wa-tooltip">تواصل عبر واتساب</span>
+</a>
+
+<script>
+function selectPhone(name) {
+  document.getElementById('fdevice').value = '';
+  const sel = document.getElementById('fdevice');
+  for (let i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].text.includes(name.split(' ')[0]) || sel.options[i].text.includes(name)) {
+      sel.selectedIndex = i; break;
+    }
+  }
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+}
+
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const device = document.getElementById('fdevice').value;
+  if (!name || !phone || !device) {
+    alert('الرجاء تعبئة الحقول المطلوبة: الاسم، رقم الجوال، الجهاز');
+    return;
+  }
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.phone-card, .feature-card, .step').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
